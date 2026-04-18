@@ -1,0 +1,1371 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RCenter Casa & Construção — Sua obra, nossa parceria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<script>
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "colorScheme": "navy",
+    "heroStyle": "facade",
+    "headlineVariant": "bairro"
+  }/*EDITMODE-END*/;
+</script>
+<style>
+  :root {
+    --navy: #1b2a6b;
+    --navy-900: #0f1a4d;
+    --navy-700: #1b2a6b;
+    --navy-500: #2c3e8f;
+    --orange: #f26a23;
+    --orange-500: #f26a23;
+    --orange-600: #e0531a;
+    --red-orange: #e43c1e;
+    --yellow: #ffcc00;
+    --bg: #f5f5f0;
+    --ink: #14183a;
+    --ink-60: #5a5f80;
+    --line: #e6e6dc;
+    --white: #ffffff;
+    --card: #ffffff;
+  }
+
+  /* ---- Color scheme variants ---- */
+  [data-scheme="white"] {
+    --bg: #fafaf7;
+    --card: #ffffff;
+    --ink: #0f1a4d;
+    --ink-60: #5a5f80;
+    --line: #e8e8e0;
+  }
+  [data-scheme="industrial"] {
+    --bg: #16161a;
+    --card: #1f1f24;
+    --ink: #f5f5f0;
+    --ink-60: #a8a8a2;
+    --line: #2a2a30;
+    --navy: #0a1246;
+    --navy-900: #070d33;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+  /* ============ TOPBAR ============ */
+  .topbar {
+    background: var(--navy-900);
+    color: #dfe4ff;
+    font-size: 13px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .topbar-inner {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 24px; flex-wrap: wrap;
+  }
+  .topbar-left, .topbar-right { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  .topbar a { color: #dfe4ff; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+  .topbar .dot { color: #5ee89f; }
+
+  /* ============ HEADER / NAV ============ */
+  header.nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 50;
+  }
+  [data-scheme="industrial"] header.nav { background: #1f1f24; border-bottom-color: #2a2a30; }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 0; gap: 24px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { height: 56px; width: auto; }
+  .brand .txt { line-height: 1; }
+  .brand .txt b { font-family: 'Barlow Condensed'; font-weight: 900; font-size: 22px; color: var(--navy); letter-spacing: .5px; }
+  [data-scheme="industrial"] .brand .txt b { color: #fff; }
+  .brand .txt span { font-family: 'Caveat'; font-size: 16px; color: var(--orange); display: block; margin-top: 2px; }
+
+  nav ul {
+    display: flex; list-style: none; gap: 28px;
+  }
+  nav a {
+    text-decoration: none; color: var(--ink); font-weight: 600; font-size: 14.5px;
+    position: relative; padding: 6px 0;
+  }
+  nav a:hover { color: var(--orange); }
+  nav a.active::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -2px;
+    height: 2px; background: var(--orange); border-radius: 2px;
+  }
+
+  .nav-cta {
+    background: var(--orange); color: #fff; padding: 11px 18px;
+    border-radius: 999px; font-weight: 700; font-size: 14px;
+    text-decoration: none; display: inline-flex; gap: 8px; align-items: center;
+    box-shadow: 0 6px 16px -6px rgba(242,106,35,.6);
+    transition: transform .15s ease, box-shadow .2s ease;
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 10px 20px -6px rgba(242,106,35,.7); }
+
+  .hamburger { display: none; background: none; border: 0; cursor: pointer; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--ink); margin: 5px 0; }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative;
+    background: var(--navy);
+    color: #fff;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 85% 30%, rgba(242,106,35,.35), transparent 45%),
+      radial-gradient(circle at 15% 90%, rgba(228,60,30,.25), transparent 40%);
+    z-index: 0;
+  }
+  /* ticker bar top */
+  .ticker {
+    background: var(--orange);
+    color: #fff; font-weight: 800; font-family: 'Barlow Condensed';
+    letter-spacing: 2px; font-size: 15px;
+    padding: 10px 0; overflow: hidden; white-space: nowrap;
+    border-bottom: 3px solid var(--navy-900);
+    position: relative; z-index: 2;
+  }
+  .ticker-track { display: inline-block; animation: tick 30s linear infinite; }
+  .ticker-track span { margin: 0 28px; }
+  .ticker-track span::before { content: "◆"; color: var(--yellow); margin-right: 28px; }
+  @keyframes tick { to { transform: translateX(-50%); } }
+
+  .hero-grid {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1.15fr 1fr;
+    gap: 48px; align-items: center;
+    padding: 72px 0 96px;
+  }
+  .kicker {
+    display: inline-flex; gap: 10px; align-items: center;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.14);
+    padding: 8px 14px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; letter-spacing: .5px;
+    color: #ffd2a8;
+  }
+  .kicker .dot { width: 7px; height: 7px; background: #5ee89f; border-radius: 50%; box-shadow: 0 0 0 4px rgba(94,232,159,.18); }
+
+  h1.headline {
+    font-family: 'Barlow Condensed';
+    font-weight: 900;
+    font-size: clamp(46px, 6vw, 84px);
+    line-height: .95;
+    letter-spacing: -.5px;
+    margin: 18px 0 20px;
+    text-wrap: balance;
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--orange);
+    position: relative;
+  }
+  h1 .script {
+    font-family: 'Caveat'; color: var(--orange); font-weight: 700;
+    font-size: .72em; display: inline-block; transform: rotate(-2deg) translateY(-.15em);
+    padding-right: .1em;
+  }
+
+  .sub {
+    font-size: 18px; line-height: 1.55;
+    max-width: 540px;
+    color: #dfe4ff;
+    margin-bottom: 32px;
+  }
+
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 24px; border-radius: 999px;
+    font-weight: 700; font-size: 15px; text-decoration: none;
+    transition: transform .15s ease, box-shadow .2s ease, background .15s;
+    border: 0; cursor: pointer;
+  }
+  .btn-primary { background: var(--orange); color: #fff; box-shadow: 0 10px 24px -8px rgba(242,106,35,.55); }
+  .btn-primary:hover { transform: translateY(-2px); background: var(--orange-600); }
+  .btn-ghost { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.18); }
+  .btn-ghost:hover { background: rgba(255,255,255,.14); }
+
+  .hero-proof {
+    display: flex; gap: 28px; margin-top: 44px; flex-wrap: wrap;
+    border-top: 1px solid rgba(255,255,255,.14); padding-top: 28px;
+  }
+  .proof-item { display: flex; gap: 12px; align-items: center; }
+  .proof-num { font-family: 'Barlow Condensed'; font-weight: 900; font-size: 40px; color: var(--orange); line-height: 1; }
+  .proof-lbl { font-size: 12.5px; line-height: 1.3; color: #c8cfff; max-width: 150px; }
+
+  /* Hero media */
+  .hero-media {
+    position: relative; align-self: stretch;
+    border-radius: 20px; overflow: hidden;
+    min-height: 520px;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,.5);
+  }
+  .hero-media img.facade {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .hero-media .media-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(15,26,77,0) 40%, rgba(15,26,77,.55) 100%);
+  }
+  .hero-media .badge-floating {
+    position: absolute; left: 20px; top: 20px;
+    background: #fff; color: var(--navy);
+    padding: 10px 14px; border-radius: 12px;
+    font-weight: 800; font-size: 13px;
+    display: flex; gap: 8px; align-items: center;
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,.4);
+  }
+  .hero-media .badge-floating .live { width: 8px; height: 8px; background: #2ecc71; border-radius: 50%; animation: pulse 1.6s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .3 } }
+
+  .hero-media .address-card {
+    position: absolute; right: 20px; bottom: 20px; left: 20px;
+    background: rgba(255,255,255,.96); backdrop-filter: blur(10px);
+    border-radius: 14px; padding: 16px 18px;
+    display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center;
+  }
+  .address-card .pin {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: var(--orange); color: #fff;
+    display: grid; place-items: center; font-size: 18px;
+  }
+  .address-card .ad-txt b { color: var(--navy); font-size: 14px; display: block; }
+  .address-card .ad-txt span { color: #5a5f80; font-size: 12.5px; }
+  .address-card .ad-go {
+    background: var(--navy); color: #fff; border-radius: 8px;
+    padding: 10px 14px; font-weight: 700; font-size: 12.5px;
+    text-decoration: none;
+  }
+
+  /* Hero style: composition (graphic) */
+  .hero-graphic {
+    position: relative; height: 100%; min-height: 520px;
+    background: linear-gradient(135deg, var(--navy-900), var(--navy));
+    border-radius: 20px; overflow: hidden;
+    display: grid; place-items: center;
+  }
+  .hero-graphic .big-R {
+    font-family: 'Barlow Condensed'; font-weight: 900;
+    font-size: 560px; line-height: .8;
+    background: linear-gradient(180deg, var(--orange) 10%, var(--red-orange) 90%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    letter-spacing: -30px;
+    opacity: .95;
+  }
+  .hero-graphic .float-chip {
+    position: absolute; background: #fff; color: var(--navy);
+    padding: 10px 14px; border-radius: 12px; font-weight: 700; font-size: 13px;
+    box-shadow: 0 14px 30px -10px rgba(0,0,0,.4);
+    display: flex; gap: 10px; align-items: center;
+  }
+  .hero-graphic .chip-1 { top: 40px; left: 30px; }
+  .hero-graphic .chip-2 { bottom: 60px; right: 30px; background: var(--orange); color: #fff; }
+  .hero-graphic .chip-3 { top: 50%; left: -10px; background: var(--yellow); color: var(--navy); }
+  .hero-graphic .chip-4 { bottom: 130px; left: 30px; }
+
+  /* Hero style: video-like carousel */
+  .hero-carousel { position: relative; height: 100%; min-height: 520px; border-radius: 20px; overflow: hidden; background: #000; }
+  .hero-carousel .slide { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease; }
+  .hero-carousel .slide.active { opacity: 1; }
+  .hero-carousel .slide img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-carousel .slide-caption {
+    position: absolute; left: 24px; bottom: 24px; right: 24px;
+    color: #fff;
+  }
+  .hero-carousel .slide-caption b { display: block; font-family: 'Barlow Condensed'; font-size: 36px; line-height: 1; }
+  .hero-carousel .slide-caption span { font-size: 14px; opacity: .85; }
+  .hero-carousel .dots { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 3; }
+  .hero-carousel .dots button { width: 8px; height: 8px; border-radius: 50%; border: 0; background: rgba(255,255,255,.4); cursor: pointer; padding: 0; }
+  .hero-carousel .dots button.on { background: #fff; width: 24px; border-radius: 4px; }
+
+  /* ============ CATEGORIES ============ */
+  .section { padding: 90px 0; }
+  .section-head { text-align: center; margin-bottom: 48px; }
+  .eyebrow {
+    display: inline-block; font-family: 'Barlow Condensed';
+    font-weight: 800; letter-spacing: 3px; font-size: 14px;
+    color: var(--orange); text-transform: uppercase;
+    padding-bottom: 8px; position: relative;
+  }
+  .eyebrow::after {
+    content: ""; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 28px; height: 3px; background: var(--orange); border-radius: 2px;
+  }
+  .section-title {
+    font-family: 'Barlow Condensed'; font-weight: 900;
+    font-size: clamp(36px, 4vw, 56px); line-height: 1;
+    color: var(--navy); margin-top: 14px; text-wrap: balance;
+  }
+  [data-scheme="industrial"] .section-title { color: #fff; }
+  .section-sub { margin-top: 14px; color: var(--ink-60); max-width: 620px; margin-left: auto; margin-right: auto; font-size: 16.5px; }
+
+  .cat-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+  }
+  .cat-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 28px 20px 22px;
+    text-align: center;
+    transition: all .2s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .cat-card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--orange); transform: scaleX(0); transform-origin: left;
+    transition: transform .3s ease;
+  }
+  .cat-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -20px rgba(27,42,107,.2); border-color: transparent; }
+  .cat-card:hover::before { transform: scaleX(1); }
+
+  .cat-icon {
+    width: 72px; height: 72px; margin: 0 auto 18px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fff7ef, #ffe6d4);
+    display: grid; place-items: center;
+    color: var(--orange);
+  }
+  [data-scheme="industrial"] .cat-icon { background: linear-gradient(135deg, #2a2a30, #1f1f24); }
+  .cat-card h3 {
+    font-family: 'Barlow Condensed'; font-weight: 800;
+    font-size: 20px; color: var(--navy); letter-spacing: .5px;
+  }
+  [data-scheme="industrial"] .cat-card h3 { color: #fff; }
+  .cat-card p { font-size: 12.5px; color: var(--ink-60); margin-top: 4px; }
+  .cat-card .count {
+    display: inline-block; margin-top: 12px;
+    font-size: 11px; font-weight: 700; letter-spacing: .5px;
+    color: var(--orange); text-transform: uppercase;
+  }
+
+  /* ============ PRODUCT SHOWCASE ============ */
+  .products-wrap { background: var(--navy); color: #fff; }
+  [data-scheme="white"] .products-wrap { background: #0f1a4d; }
+  [data-scheme="industrial"] .products-wrap { background: #0a0a0d; }
+  .products-wrap .section-title { color: #fff; }
+  .products-wrap .section-sub { color: #c8cfff; }
+
+  .prod-filters { display: flex; gap: 10px; justify-content: center; margin-bottom: 36px; flex-wrap: wrap; }
+  .prod-filter {
+    background: rgba(255,255,255,.06); color: #fff;
+    border: 1px solid rgba(255,255,255,.14);
+    padding: 9px 18px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 600; cursor: pointer;
+    transition: all .15s;
+  }
+  .prod-filter:hover { border-color: rgba(255,255,255,.35); }
+  .prod-filter.on { background: var(--orange); border-color: var(--orange); }
+
+  .prod-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .prod-card {
+    background: #fff; border-radius: 14px; overflow: hidden;
+    color: var(--ink); position: relative;
+    display: flex; flex-direction: column;
+    transition: transform .15s;
+  }
+  .prod-card:hover { transform: translateY(-3px); }
+  .prod-img {
+    aspect-ratio: 1/1;
+    background:
+      linear-gradient(135deg, #f5f5f0, #e8e8e0);
+    position: relative;
+    overflow: hidden;
+    display: grid; place-items: center;
+  }
+  .prod-img .ph-icon { color: #c0c0b0; }
+  .prod-img .ph-label {
+    position: absolute; left: 10px; bottom: 10px;
+    background: rgba(27,42,107,.08); color: var(--navy);
+    padding: 4px 8px; border-radius: 6px;
+    font-size: 10.5px; font-weight: 700; letter-spacing: .5px;
+  }
+  .prod-tag {
+    position: absolute; left: 10px; top: 10px;
+    background: var(--orange); color: #fff;
+    padding: 4px 10px; border-radius: 6px;
+    font-size: 10.5px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase;
+  }
+  .prod-info { padding: 14px 16px 18px; }
+  .prod-cat { font-size: 10.5px; font-weight: 700; color: var(--orange); letter-spacing: 1px; text-transform: uppercase; }
+  .prod-name { font-weight: 700; color: var(--navy); margin-top: 4px; font-size: 14.5px; line-height: 1.3; min-height: 38px; }
+  .prod-price-row { display: flex; align-items: baseline; justify-content: space-between; margin-top: 10px; }
+  .prod-price { font-family: 'Barlow Condensed'; font-weight: 900; font-size: 24px; color: var(--navy); line-height: 1; }
+  .prod-price small { font-size: 12px; color: var(--ink-60); font-weight: 600; }
+  .prod-wp {
+    background: var(--navy); color: #fff; border: 0;
+    width: 34px; height: 34px; border-radius: 8px;
+    display: grid; place-items: center; cursor: pointer;
+    transition: background .15s;
+  }
+  .prod-wp:hover { background: var(--orange); }
+
+  .prod-disclaimer {
+    text-align: center; margin-top: 28px;
+    font-size: 12.5px; color: #a8afdd;
+  }
+
+  /* ============ ABOUT ============ */
+  .about {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+  }
+  .about-img {
+    border-radius: 20px; overflow: hidden; position: relative;
+    box-shadow: 0 30px 60px -20px rgba(27,42,107,.25);
+    aspect-ratio: 4/5;
+    background: linear-gradient(135deg, var(--navy), var(--navy-900));
+  }
+  .about-img img { width: 100%; height: 100%; object-fit: cover; }
+  .about-img .years-badge {
+    position: absolute; right: -20px; bottom: 30px;
+    background: var(--orange); color: #fff;
+    width: 140px; height: 140px; border-radius: 50%;
+    display: grid; place-items: center; text-align: center;
+    box-shadow: 0 20px 40px -10px rgba(242,106,35,.5);
+    transform: rotate(-8deg);
+  }
+  .about-img .years-badge b { font-family: 'Barlow Condensed'; font-size: 52px; line-height: 1; display: block; }
+  .about-img .years-badge span { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+
+  .about-txt .eyebrow { color: var(--orange); }
+  .about-txt .section-title { text-align: left; font-size: clamp(32px, 3.4vw, 48px); }
+  .about-txt p { color: var(--ink-60); line-height: 1.65; margin-top: 16px; font-size: 16px; }
+  .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+  .feat { display: flex; gap: 12px; align-items: flex-start; }
+  .feat-ic {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: #fff7ef; color: var(--orange);
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  [data-scheme="industrial"] .feat-ic { background: #2a2a30; }
+  .feat b { display: block; color: var(--ink); font-size: 14.5px; }
+  .feat span { font-size: 12.5px; color: var(--ink-60); line-height: 1.4; }
+
+  /* ============ REVIEWS ============ */
+  .reviews { background: var(--bg); }
+  .rev-hero {
+    display: grid; grid-template-columns: 320px 1fr; gap: 48px; align-items: center;
+    margin-bottom: 48px;
+  }
+  .rating-big {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 20px; padding: 28px; text-align: center;
+  }
+  .rating-num { font-family: 'Barlow Condensed'; font-weight: 900; font-size: 88px; color: var(--navy); line-height: 1; }
+  [data-scheme="industrial"] .rating-num { color: #fff; }
+  .rating-stars { color: #fbbf24; font-size: 22px; letter-spacing: 2px; margin: 6px 0; }
+  .rating-count { color: var(--ink-60); font-size: 13.5px; font-weight: 600; }
+  .rating-bars { margin-top: 18px; text-align: left; }
+  .rating-bar-row { display: grid; grid-template-columns: 20px 1fr 28px; gap: 10px; align-items: center; font-size: 12px; color: var(--ink-60); margin-bottom: 6px; }
+  .rating-bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .rating-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--orange), var(--red-orange)); border-radius: 3px; }
+
+  .rev-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  .rev-card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 24px;
+    position: relative;
+  }
+  .rev-card::before {
+    content: "\201C"; font-family: 'Barlow Condensed'; font-size: 90px;
+    color: var(--orange); opacity: .2; position: absolute;
+    top: 6px; right: 18px; line-height: 1;
+  }
+  .rev-stars { color: #fbbf24; font-size: 14px; letter-spacing: 1px; margin-bottom: 12px; }
+  .rev-text { color: var(--ink); font-size: 15px; line-height: 1.55; }
+  .rev-author {
+    display: flex; gap: 10px; align-items: center; margin-top: 18px;
+    padding-top: 16px; border-top: 1px solid var(--line);
+  }
+  .rev-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: grid; place-items: center;
+    color: #fff; font-weight: 700; font-size: 14px;
+    background: var(--navy);
+  }
+  .rev-avatar.a { background: var(--orange); }
+  .rev-avatar.b { background: var(--navy); }
+  .rev-avatar.c { background: var(--red-orange); }
+  .rev-name b { display: block; font-size: 13.5px; }
+  .rev-name span { font-size: 11.5px; color: var(--ink-60); }
+
+  /* ============ CONTACT / FORM + MAP ============ */
+  .contact {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+  }
+  .form-card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 20px; padding: 36px;
+  }
+  .form-card h3 { font-family: 'Barlow Condensed'; font-size: 32px; color: var(--navy); font-weight: 900; }
+  [data-scheme="industrial"] .form-card h3 { color: #fff; }
+  .form-card > p { color: var(--ink-60); margin-top: 8px; font-size: 15px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 24px; }
+  .form-field { display: flex; flex-direction: column; gap: 6px; }
+  .form-field.full { grid-column: 1 / -1; }
+  .form-field label { font-size: 12.5px; font-weight: 700; color: var(--ink); letter-spacing: .3px; }
+  .form-field input, .form-field select, .form-field textarea {
+    background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+    padding: 12px 14px; font-family: inherit; font-size: 14.5px; color: var(--ink);
+    transition: border .15s, background .15s;
+  }
+  .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+    outline: none; border-color: var(--orange); background: #fff;
+  }
+  .form-field textarea { resize: vertical; min-height: 100px; }
+  .form-submit { margin-top: 20px; width: 100%; justify-content: center; }
+
+  .info-side { display: flex; flex-direction: column; gap: 16px; }
+  .map-card {
+    border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--line);
+    height: 320px; position: relative;
+    background: #e8e8e0;
+  }
+  .map-card iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .info-row {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 18px 20px;
+    display: flex; gap: 14px; align-items: center;
+  }
+  .info-row .ic {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--navy); color: #fff;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .info-row.orange .ic { background: var(--orange); }
+  .info-row b { display: block; font-size: 13px; color: var(--ink-60); font-weight: 600; }
+  .info-row span { color: var(--ink); font-weight: 700; font-size: 15px; }
+  .hours-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; font-size: 13px; margin-top: 2px; }
+  .hours-mini span { color: var(--ink); font-weight: 500; }
+  .hours-mini b { color: var(--orange); font-weight: 700; font-size: 13px; text-align: right; }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--navy-900); color: #c8cfff;
+    padding: 72px 0 0;
+  }
+  .foot-grid {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 48px; padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+  }
+  .foot-brand img { height: 64px; }
+  .foot-brand p { margin-top: 16px; font-size: 13.5px; line-height: 1.6; max-width: 300px; }
+  .foot-col h4 { font-family: 'Barlow Condensed'; font-size: 18px; color: #fff; margin-bottom: 16px; letter-spacing: 1px; }
+  .foot-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .foot-col a { color: #c8cfff; text-decoration: none; font-size: 13.5px; }
+  .foot-col a:hover { color: var(--orange); }
+  .socials { display: flex; gap: 10px; margin-top: 18px; }
+  .socials a {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: rgba(255,255,255,.06); color: #fff;
+    display: grid; place-items: center;
+    transition: all .15s;
+  }
+  .socials a:hover { background: var(--orange); }
+
+  .foot-bottom {
+    padding: 22px 0; display: flex; justify-content: space-between;
+    font-size: 12.5px; color: #8a92c8; gap: 16px; flex-wrap: wrap;
+  }
+  .foot-bottom .rede {
+    display: inline-flex; gap: 8px; align-items: center;
+    background: rgba(255,255,255,.04); padding: 4px 12px; border-radius: 999px;
+  }
+  .foot-bottom .rede b { color: var(--yellow); }
+
+  /* ============ WHATSAPP FLOAT ============ */
+  .wp-float {
+    position: fixed; right: 24px; bottom: 24px; z-index: 100;
+    background: #25d366; color: #fff;
+    width: 60px; height: 60px; border-radius: 50%;
+    display: grid; place-items: center;
+    box-shadow: 0 14px 30px -8px rgba(37,211,102,.5);
+    text-decoration: none;
+    animation: wp-pulse 2s infinite;
+  }
+  @keyframes wp-pulse {
+    0%, 100% { box-shadow: 0 14px 30px -8px rgba(37,211,102,.5), 0 0 0 0 rgba(37,211,102,.5); }
+    50% { box-shadow: 0 14px 30px -8px rgba(37,211,102,.5), 0 0 0 14px rgba(37,211,102,0); }
+  }
+
+  /* ============ TWEAKS PANEL ============ */
+  .tweaks-panel {
+    position: fixed; right: 24px; top: 90px; z-index: 200;
+    background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    width: 280px; padding: 20px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.3);
+    display: none; color: #14183a;
+  }
+  .tweaks-panel.on { display: block; }
+  .tweaks-panel h4 { font-family: 'Barlow Condensed'; font-size: 20px; margin-bottom: 4px; color: var(--navy); }
+  .tweaks-panel .note { font-size: 12px; color: #5a5f80; margin-bottom: 18px; }
+  .tweak-group { margin-bottom: 16px; }
+  .tweak-group label { font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #5a5f80; display: block; margin-bottom: 8px; }
+  .tweak-opts { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tweak-opts button {
+    flex: 1; min-width: 0; background: #f5f5f0; border: 1px solid var(--line);
+    padding: 9px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 600;
+    color: #14183a; cursor: pointer; text-align: center;
+  }
+  .tweak-opts button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 960px) {
+    nav ul { display: none; }
+    .hamburger { display: block; }
+    .hero-grid { grid-template-columns: 1fr; padding: 48px 0 64px; }
+    .hero-media { min-height: 380px; }
+    .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    .prod-grid { grid-template-columns: repeat(2, 1fr); }
+    .about { grid-template-columns: 1fr; gap: 36px; }
+    .about-features { grid-template-columns: 1fr; }
+    .rev-hero { grid-template-columns: 1fr; }
+    .rev-grid { grid-template-columns: 1fr; }
+    .contact { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  }
+  @media (max-width: 560px) {
+    .prod-grid { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+
+</style>
+</head>
+<body data-scheme="navy">
+
+<!-- ================= TOPBAR ================= -->
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="topbar-left">
+      <span><span class="dot">●</span> Aberto agora — fecha às 19:30</span>
+      <span>📞 (85) 98946-5819</span>
+    </div>
+    <div class="topbar-right">
+      <a href="#localizacao">📍 R. Cônego de Castro, 5621 — Parque Santa Rosa</a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= NAV ================= -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#">
+      <img src="assets/logo.png" alt="RCenter" />
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#categorias" class="active">Categorias</a></li>
+        <li><a href="#produtos">Produtos</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#avaliacoes">Avaliações</a></li>
+        <li><a href="#localizacao">Onde estamos</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="https://wa.me/5585989465819" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.464 3.488"/></svg>
+      Falar no WhatsApp
+    </a>
+    <button class="hamburger" aria-label="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>PARCERIA COM QUEM CONSTRÓI</span>
+      <span>ENTREGA EM FORTALEZA E REGIÃO</span>
+      <span>CARTÃO PRÓPRIO RCENTER</span>
+      <span>9 ANOS DE LOJA</span>
+      <span>REDE CONSTRUIR</span>
+      <span>PARCERIA COM QUEM CONSTRÓI</span>
+      <span>ENTREGA EM FORTALEZA E REGIÃO</span>
+      <span>CARTÃO PRÓPRIO RCENTER</span>
+      <span>9 ANOS DE LOJA</span>
+      <span>REDE CONSTRUIR</span>
+    </div>
+  </div>
+
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="kicker"><span class="dot"></span> Loja aberta agora em Parque Santa Rosa</span>
+
+      <h1 class="headline" id="headline">
+        <!-- populated by JS based on tweak -->
+      </h1>
+
+      <p class="sub" id="hero-sub">
+        Da areia ao acabamento, passando por louças, elétricos e ferramentas. 9 anos ajudando a galera de Fortaleza a sair do chão e chegar no brilho — com atendimento de gente que conhece a obra de verdade.
+      </p>
+
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://wa.me/5585989465819?text=Ol%C3%A1%2C%20quero%20fazer%20um%20or%C3%A7amento" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.464 3.488"/></svg>
+          Pedir orçamento no WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="#categorias">Ver categorias</a>
+      </div>
+
+      <div class="hero-proof">
+        <div class="proof-item">
+          <div class="proof-num">9</div>
+          <div class="proof-lbl">anos construindo<br>histórias em Fortaleza</div>
+        </div>
+        <div class="proof-item">
+          <div class="proof-num">4,3★</div>
+          <div class="proof-lbl">no Google, de<br>343 avaliações</div>
+        </div>
+        <div class="proof-item">
+          <div class="proof-num">+5k</div>
+          <div class="proof-lbl">itens em estoque<br>pra sua obra</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-media-wrap">
+      <!-- FACADE MODE -->
+      <div class="hero-media" id="hero-facade">
+        <img class="facade" src="assets/facade.png" alt="Fachada RCenter Casa & Construção" />
+        <div class="media-overlay"></div>
+        <div class="badge-floating">
+          <span class="live"></span> Aberto agora
+        </div>
+        <div class="address-card">
+          <div class="pin">📍</div>
+          <div class="ad-txt">
+            <b>Av. Cônego de Castro, 5621</b>
+            <span>Parque Santa Rosa, Fortaleza — CE</span>
+          </div>
+          <a class="ad-go" href="https://maps.google.com/?q=R.+Cônego+de+Castro,+5621,+Fortaleza" target="_blank">Ir agora →</a>
+        </div>
+      </div>
+
+      <!-- GRAPHIC MODE -->
+      <div class="hero-graphic" id="hero-graphic" style="display:none">
+        <div class="big-R">R</div>
+        <div class="float-chip chip-1">🔨 Ferramentas profissionais</div>
+        <div class="float-chip chip-2">🚰 Hidráulica completa</div>
+        <div class="float-chip chip-3">💡 Elétrica & iluminação</div>
+        <div class="float-chip chip-4">🚿 Louças & banheiros</div>
+      </div>
+
+      <!-- CAROUSEL MODE -->
+      <div class="hero-carousel" id="hero-carousel" style="display:none">
+        <div class="slide active" style="background:linear-gradient(135deg,#1b2a6b,#0f1a4d)">
+          <img src="assets/facade.png" alt="" style="opacity:.55" />
+          <div class="slide-caption"><b>Fachada na Cônego de Castro</b><span>Loja física com estacionamento fácil</span></div>
+        </div>
+        <div class="slide" style="background:linear-gradient(135deg,#f26a23,#e43c1e)">
+          <div style="display:grid;place-items:center;height:100%;color:#fff">
+            <div style="text-align:center;padding:40px">
+              <div style="font-family:'Barlow Condensed';font-size:120px;font-weight:900;line-height:1">9 ANOS</div>
+              <div style="font-size:20px;font-weight:600;letter-spacing:3px;opacity:.9">NA SUA OBRA DESDE 2017</div>
+            </div>
+          </div>
+          <div class="slide-caption"><b>Tradição em Fortaleza</b><span>Parque Santa Rosa e toda região</span></div>
+        </div>
+        <div class="slide" style="background:#ffcc00">
+          <div style="display:grid;place-items:center;height:100%;color:#1b2a6b">
+            <div style="text-align:center;padding:40px">
+              <div style="font-family:'Barlow Condensed';font-size:72px;font-weight:900;line-height:1">5 categorias<br>num lugar só</div>
+              <div style="font-size:16px;font-weight:700;margin-top:12px">Hidráulico • Elétrico • Louças • Ferramentas • Utilidades</div>
+            </div>
+          </div>
+        </div>
+        <div class="dots">
+          <button class="on" data-i="0"></button>
+          <button data-i="1"></button>
+          <button data-i="2"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CATEGORIES ================= -->
+<section class="section" id="categorias">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Tudo que sua obra precisa</span>
+      <h2 class="section-title">Categorias em destaque</h2>
+      <p class="section-sub">Do alicerce ao acabamento, num só lugar. Clique numa categoria pra falar com a gente no WhatsApp.</p>
+    </div>
+
+    <div class="cat-grid">
+      <a class="cat-card" href="https://wa.me/5585989465819?text=Ol%C3%A1%2C%20quero%20ver%20hidr%C3%A1ulicos">
+        <div class="cat-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6"/><path d="M12 22v-4"/><path d="M5 8h14v4a7 7 0 0 1-14 0V8z"/><circle cx="12" cy="12" r="1"/></svg>
+        </div>
+        <h3>Hidráulicos</h3>
+        <p>Tubos, conexões, registros, caixas</p>
+        <span class="count">+1.200 itens</span>
+      </a>
+
+      <a class="cat-card" href="https://wa.me/5585989465819?text=Ol%C3%A1%2C%20quero%20ver%20el%C3%A9tricos">
+        <div class="cat-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-3 7h7l-9 13 3-9H4l9-11z"/></svg>
+        </div>
+        <h3>Elétricos</h3>
+        <p>Fios, disjuntores, tomadas, luminárias</p>
+        <span class="count">+900 itens</span>
+      </a>
+
+      <a class="cat-card" href="https://wa.me/5585989465819?text=Ol%C3%A1%2C%20quero%20ver%20lou%C3%A7as">
+        <div class="cat-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M4 12a8 8 0 0 0 16 0"/><path d="M8 12V6a4 4 0 0 1 8 0v6"/><path d="M6 20h12"/></svg>
+        </div>
+        <h3>Louças & Banho</h3>
+        <p>Vasos, pias, cubas, boxes, metais</p>
+        <span class="count">+600 itens</span>
+      </a>
+
+      <a class="cat-card" href="https://wa.me/5585989465819?text=Ol%C3%A1%2C%20quero%20ver%20ferramentas">
+        <div class="cat-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <h3>Ferramentas</h3>
+        <p>Manuais, elétricas, acessórios, EPIs</p>
+        <span class="count">+800 itens</span>
+      </a>
+
+      <a class="cat-card" href="https://wa.me/5585989465819?text=Ol%C3%A1%2C%20quero%20ver%20utilidades">
+        <div class="cat-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>Utilidades</h3>
+        <p>Casa, jardim, limpeza e organização</p>
+        <span class="count">+1.500 itens</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRODUCTS SHOWCASE ================= -->
+<section class="section products-wrap" id="produtos">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" style="color:#ffcc00">Vitrine da semana</span>
+      <h2 class="section-title">Produtos em destaque</h2>
+      <p class="section-sub">Um recorte do que tá bombando na loja. O catálogo completo vai muito além — chama no WhatsApp que a gente consulta estoque em tempo real.</p>
+    </div>
+
+    <div class="prod-filters">
+      <button class="prod-filter on" data-f="todos">Todos</button>
+      <button class="prod-filter" data-f="hidr">Hidráulicos</button>
+      <button class="prod-filter" data-f="elet">Elétricos</button>
+      <button class="prod-filter" data-f="louc">Louças</button>
+      <button class="prod-filter" data-f="ferr">Ferramentas</button>
+    </div>
+
+    <div class="prod-grid" id="prod-grid">
+      <!-- populated by JS -->
+    </div>
+
+    <p class="prod-disclaimer">※ Fotos ilustrativas — envie seu pedido no WhatsApp que confirmamos preço, marca disponível e prazo de entrega.</p>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="section" id="sobre">
+  <div class="wrap about">
+    <div class="about-img">
+      <img src="assets/facade.png" alt="Fachada RCenter" />
+      <div class="years-badge">
+        <div>
+          <b>9</b>
+          <span>Anos</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-txt">
+      <span class="eyebrow">Sobre a RCenter</span>
+      <h2 class="section-title">Uma loja de bairro, com jeito de quem entende de obra.</h2>
+      <p>A RCenter nasceu em Fortaleza, no Parque Santa Rosa, com uma ideia simples: atender cliente igual gente atende vizinho. Do pedreiro que chega cedo na obra ao engenheiro que toca três canteiros, o mesmo sorriso, o mesmo cuidado — e a certeza de que o material sai certo.</p>
+      <p>Hoje, somos parte da <b>Rede Construir</b>, o que garante preços de atacado e marcas que você confia. Mas o que o cliente mais lembra, de verdade, é do atendimento.</p>
+
+      <div class="about-features">
+        <div class="feat">
+          <div class="feat-ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>
+          </div>
+          <div>
+            <b>Cartão próprio RCenter</b>
+            <span>Parcela direto com a loja, sem burocracia</span>
+          </div>
+        </div>
+        <div class="feat">
+          <div class="feat-ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div>
+            <b>Entrega em Fortaleza</b>
+            <span>Carga pequena e grande, pra sua obra</span>
+          </div>
+        </div>
+        <div class="feat">
+          <div class="feat-ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <b>Atendimento que escuta</b>
+            <span>Profissionais que já passaram pela obra</span>
+          </div>
+        </div>
+        <div class="feat">
+          <div class="feat-ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <div>
+            <b>4,3★ no Google</b>
+            <span>343 avaliações de clientes reais</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section class="section reviews" id="avaliacoes">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">O que o povo fala</span>
+      <h2 class="section-title">Clientes que viraram amigos.</h2>
+    </div>
+
+    <div class="rev-hero">
+      <div class="rating-big">
+        <div class="rating-num">4,3</div>
+        <div class="rating-stars">★★★★★</div>
+        <div class="rating-count">343 avaliações no Google</div>
+        <div class="rating-bars">
+          <div class="rating-bar-row"><span>5★</span><div class="rating-bar"><i style="width:72%"></i></div><span>72%</span></div>
+          <div class="rating-bar-row"><span>4★</span><div class="rating-bar"><i style="width:18%"></i></div><span>18%</span></div>
+          <div class="rating-bar-row"><span>3★</span><div class="rating-bar"><i style="width:6%"></i></div><span>6%</span></div>
+          <div class="rating-bar-row"><span>2★</span><div class="rating-bar"><i style="width:2%"></i></div><span>2%</span></div>
+          <div class="rating-bar-row"><span>1★</span><div class="rating-bar"><i style="width:2%"></i></div><span>2%</span></div>
+        </div>
+      </div>
+      <div style="padding-right:24px">
+        <p style="font-size:22px;line-height:1.45;color:var(--ink);font-weight:500;text-wrap:balance">“RCenter é referência no mercado graças a profissionais que tratam cliente como família. Sempre encontro o que preciso, com preço justo e um papo reto.”</p>
+        <div style="display:flex;gap:12px;align-items:center;margin-top:20px">
+          <div class="rev-avatar c">MR</div>
+          <div class="rev-name">
+            <b>Marcelo R.</b>
+            <span>Cliente há 4 anos · Parque Santa Rosa</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rev-grid">
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">Profissionais bem atenciosos, ótimos descontos. Adorei. Já é minha loja de cabeceira sempre que começa obra em casa.</p>
+        <div class="rev-author">
+          <div class="rev-avatar a">AL</div>
+          <div class="rev-name">
+            <b>Ana L.</b>
+            <span>Há 2 semanas</span>
+          </div>
+        </div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">A loja possui uma boa variedade de produtos e bons preços. Encontrei item que tinha procurado em 3 lojas sem achar. Ainda entregaram no mesmo dia.</p>
+        <div class="rev-author">
+          <div class="rev-avatar b">JS</div>
+          <div class="rev-name">
+            <b>João S.</b>
+            <span>Há 1 mês</span>
+          </div>
+        </div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★☆</div>
+        <p class="rev-text">Atendimento humano, o rapaz me explicou diferença entre os tipos de tubo PVC sem pressa. Já voltei 3 vezes esse ano.</p>
+        <div class="rev-author">
+          <div class="rev-avatar c">FP</div>
+          <div class="rev-name">
+            <b>Felipe P.</b>
+            <span>Há 2 meses</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="section" id="localizacao">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Fale com a gente</span>
+      <h2 class="section-title">Orçamento rápido, papo reto.</h2>
+      <p class="section-sub">Conta o que a obra precisa — responderemos no WhatsApp com preço, disponibilidade e prazo.</p>
+    </div>
+
+    <div class="contact">
+      <div class="form-card">
+        <h3>Pedir orçamento</h3>
+        <p>Preenche os campos que já salvamos a conversa no WhatsApp.</p>
+        <form class="form-grid" onsubmit="sendForm(event)">
+          <div class="form-field">
+            <label>Nome</label>
+            <input required placeholder="Seu nome" />
+          </div>
+          <div class="form-field">
+            <label>WhatsApp</label>
+            <input required placeholder="(85) 9 0000-0000" />
+          </div>
+          <div class="form-field">
+            <label>Categoria</label>
+            <select>
+              <option>Hidráulicos</option>
+              <option>Elétricos</option>
+              <option>Louças & Banho</option>
+              <option>Ferramentas</option>
+              <option>Utilidades</option>
+              <option>Misto / Não sei</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Prazo</label>
+            <select>
+              <option>Urgente (hoje/amanhã)</option>
+              <option>Esta semana</option>
+              <option>Este mês</option>
+              <option>Sem pressa</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label>O que você precisa?</label>
+            <textarea placeholder="Ex.: 10 metros de tubo 50mm, 2 caixas d'água 500L, pia de cozinha em inox..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit full">
+            Enviar pelo WhatsApp →
+          </button>
+        </form>
+      </div>
+
+      <div class="info-side">
+        <div class="map-card">
+          <iframe src="https://www.google.com/maps?q=R.+C%C3%B4nego+de+Castro,+5621,+Fortaleza+-+CE&output=embed" loading="lazy"></iframe>
+        </div>
+        <div class="info-row orange">
+          <div class="ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.464 3.488"/></svg>
+          </div>
+          <div>
+            <b>WhatsApp — resposta rápida</b>
+            <span>(85) 98946-5819</span>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <b>Endereço</b>
+            <span>R. Cônego de Castro, 5621<br>Parque Santa Rosa, Fortaleza — CE · 60763-003</span>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div style="flex:1">
+            <b>Horário de funcionamento</b>
+            <div class="hours-mini">
+              <span>Seg – Sex</span><b>7h30 – 19h30</b>
+              <span>Sábado</span><b>7h30 – 17h30</b>
+              <span>Domingo</span><b>7h30 – 12h30</b>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/logo.png" alt="RCenter" />
+        <p>RCenter Casa & Construção — da areia ao acabamento, com o atendimento de quem entende de obra. Há 9 anos em Fortaleza.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+          </a>
+          <a href="https://wa.me/5585989465819" aria-label="WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.464 3.488"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>NAVEGAR</h4>
+        <ul>
+          <li><a href="#categorias">Categorias</a></li>
+          <li><a href="#produtos">Produtos</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#avaliacoes">Avaliações</a></li>
+          <li><a href="#localizacao">Onde estamos</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>CATEGORIAS</h4>
+        <ul>
+          <li><a href="#">Hidráulicos</a></li>
+          <li><a href="#">Elétricos</a></li>
+          <li><a href="#">Louças & Banho</a></li>
+          <li><a href="#">Ferramentas</a></li>
+          <li><a href="#">Utilidades</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>CONTATO</h4>
+        <ul>
+          <li><a href="tel:+5585989465819">(85) 98946-5819</a></li>
+          <li><a href="#localizacao">R. Cônego de Castro, 5621</a></li>
+          <li><a href="#localizacao">Parque Santa Rosa, Fortaleza — CE</a></li>
+          <li><a href="https://wa.me/5585989465819">WhatsApp direto</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 RCenter Casa & Construção. Todos os direitos reservados.</span>
+      <span class="rede">Parceiros <b>REDE CONSTRUIR</b></span>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a class="wp-float" href="https://wa.me/5585989465819" target="_blank" aria-label="WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.464 3.488"/></svg>
+</a>
+
+<!-- Tweaks Panel -->
+<div class="tweaks-panel" id="tweaksPanel">
+  <h4>Tweaks</h4>
+  <p class="note">Alterne variações ao vivo.</p>
+
+  <div class="tweak-group">
+    <label>Esquema de cor</label>
+    <div class="tweak-opts" data-key="colorScheme">
+      <button data-val="navy">Marinho</button>
+      <button data-val="white">Clean</button>
+      <button data-val="industrial">Industrial</button>
+    </div>
+  </div>
+
+  <div class="tweak-group">
+    <label>Estilo do hero</label>
+    <div class="tweak-opts" data-key="heroStyle">
+      <button data-val="facade">Fachada</button>
+      <button data-val="graphic">Gráfico</button>
+      <button data-val="carousel">Carrossel</button>
+    </div>
+  </div>
+
+  <div class="tweak-group">
+    <label>Headline</label>
+    <div class="tweak-opts" data-key="headlineVariant">
+      <button data-val="parceria">Parceria</button>
+      <button data-val="obra">Da obra ao acabamento</button>
+      <button data-val="bairro">Loja de bairro</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ============ PRODUCT DATA ============
+  const PRODUCTS = [
+    { cat:"hidr", tag:"MAIS VENDIDO", name:"Tubo PVC 50mm — 6m", price:"R$ 34", sub:"unidade", icon:"🚰" },
+    { cat:"hidr", tag:"", name:"Caixa d'água 500L polietileno", price:"R$ 289", sub:"à vista", icon:"💧" },
+    { cat:"hidr", tag:"NOVO", name:"Registro esfera 3/4 metal", price:"R$ 42", sub:"cada", icon:"🔧" },
+    { cat:"hidr", tag:"", name:"Conexão joelho 90° PVC", price:"R$ 2,90", sub:"unidade", icon:"↪" },
+
+    { cat:"elet", tag:"OFERTA", name:"Disjuntor bipolar 25A", price:"R$ 39", sub:"à vista", icon:"⚡" },
+    { cat:"elet", tag:"", name:"Fio flexível 2,5mm — 100m", price:"R$ 149", sub:"rolo", icon:"🔌" },
+    { cat:"elet", tag:"", name:"Lâmpada LED bulbo 12W", price:"R$ 9,90", sub:"cada", icon:"💡" },
+    { cat:"elet", tag:"COMBO", name:"Kit tomada + espelho 2P+T", price:"R$ 19", sub:"kit", icon:"🔋" },
+
+    { cat:"louc", tag:"", name:"Vaso sanitário com caixa acoplada", price:"R$ 389", sub:"à vista", icon:"🚽" },
+    { cat:"louc", tag:"NOVO", name:"Cuba inox 40x34", price:"R$ 129", sub:"cada", icon:"🍽" },
+    { cat:"louc", tag:"", name:"Box blindex incolor 1,00m", price:"R$ 549", sub:"instalado", icon:"🚿" },
+    { cat:"louc", tag:"OFERTA", name:"Misturador monocomando banheiro", price:"R$ 219", sub:"cada", icon:"🚰" },
+
+    { cat:"ferr", tag:"MAIS VENDIDO", name:"Furadeira de impacto 650W", price:"R$ 249", sub:"c/ maleta", icon:"🔨" },
+    { cat:"ferr", tag:"", name:"Jogo de chaves Allen 9 peças", price:"R$ 29", sub:"kit", icon:"🔧" },
+    { cat:"ferr", tag:"", name:"Trena profissional 5m", price:"R$ 14", sub:"cada", icon:"📏" },
+    { cat:"ferr", tag:"NOVO", name:"Capacete de obra ABS (EPI)", price:"R$ 19", sub:"cada", icon:"⛑" },
+  ];
+
+  const CAT_LABEL = { hidr:"Hidráulicos", elet:"Elétricos", louc:"Louças", ferr:"Ferramentas" };
+
+  function renderProducts(filter) {
+    const grid = document.getElementById("prod-grid");
+    const items = filter === "todos" ? PRODUCTS : PRODUCTS.filter(p => p.cat === filter);
+    grid.innerHTML = items.slice(0, 8).map(p => `
+      <div class="prod-card">
+        <div class="prod-img">
+          ${p.tag ? `<span class="prod-tag">${p.tag}</span>` : ""}
+          <svg class="ph-icon" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span class="ph-label">FOTO EM BREVE</span>
+        </div>
+        <div class="prod-info">
+          <div class="prod-cat">${CAT_LABEL[p.cat]}</div>
+          <div class="prod-name">${p.name}</div>
+          <div class="prod-price-row">
+            <div class="prod-price">${p.price} <small>/ ${p.sub}</small></div>
+            <a class="prod-wp" href="https://wa.me/5585989465819?text=${encodeURIComponent("Olá, quero saber sobre: " + p.name)}" target="_blank" title="Pedir no WhatsApp">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.464 3.488"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    `).join("");
+  }
+  renderProducts("todos");
+
+  document.querySelectorAll(".prod-filter").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".prod-filter").forEach(b => b.classList.remove("on"));
+      btn.classList.add("on");
+      renderProducts(btn.dataset.f);
+    });
+  });
+
+  // ============ HEADLINE VARIANTS ============
+  const HEADLINES = {
+    parceria: `Sua obra, <em>nossa parceria.</em><br><span class="script">De verdade.</span>`,
+    obra: `Da <em>areia</em> ao <em>acabamento</em>,<br><span class="script">num lugar só.</span>`,
+    bairro: `Loja de <em>bairro</em>,<br>com jeito de quem <em>entende</em>.`
+  };
+  const SUBS = {
+    parceria: "Da areia ao acabamento, passando por louças, elétricos e ferramentas. 9 anos ajudando a galera de Fortaleza a sair do chão e chegar no brilho — com atendimento de gente que conhece a obra de verdade.",
+    obra: "Tudo que sua obra precisa em cinco categorias bem abastecidas, com estoque de verdade e atendimento que pergunta, entende e indica. Em Fortaleza, desde 2017.",
+    bairro: "No Parque Santa Rosa há 9 anos, atendendo o pedreiro que chega cedo e o engenheiro que toca 3 obras. O mesmo sorriso, o mesmo cuidado, o material certo."
+  };
+
+  function setHeadline(v) {
+    document.getElementById("headline").innerHTML = HEADLINES[v] || HEADLINES.parceria;
+    document.getElementById("hero-sub").textContent = SUBS[v] || SUBS.parceria;
+  }
+
+  // ============ HERO STYLE ============
+  function setHeroStyle(s) {
+    document.getElementById("hero-facade").style.display = s === "facade" ? "" : "none";
+    document.getElementById("hero-graphic").style.display = s === "graphic" ? "" : "none";
+    document.getElementById("hero-carousel").style.display = s === "carousel" ? "" : "none";
+  }
+
+  // Carousel
+  let carIdx = 0;
+  function goCar(i) {
+    const slides = document.querySelectorAll("#hero-carousel .slide");
+    const dots = document.querySelectorAll("#hero-carousel .dots button");
+    slides.forEach((s, j) => s.classList.toggle("active", j === i));
+    dots.forEach((d, j) => d.classList.toggle("on", j === i));
+    carIdx = i;
+  }
+  document.querySelectorAll("#hero-carousel .dots button").forEach(b => {
+    b.addEventListener("click", () => goCar(+b.dataset.i));
+  });
+  setInterval(() => {
+    if (document.getElementById("hero-carousel").style.display !== "none") {
+      goCar((carIdx + 1) % 3);
+    }
+  }, 4500);
+
+  // ============ TWEAKS ============
+  let state = { ...TWEAK_DEFAULTS };
+
+  function applyState() {
+    document.body.setAttribute("data-scheme", state.colorScheme);
+    setHeroStyle(state.heroStyle);
+    setHeadline(state.headlineVariant);
+
+    document.querySelectorAll(".tweak-opts").forEach(group => {
+      const key = group.dataset.key;
+      group.querySelectorAll("button").forEach(b => {
+        b.classList.toggle("on", b.dataset.val === state[key]);
+      });
+    });
+  }
+
+  document.querySelectorAll(".tweak-opts button").forEach(b => {
+    b.addEventListener("click", () => {
+      const key = b.parentElement.dataset.key;
+      state[key] = b.dataset.val;
+      applyState();
+      window.parent.postMessage({type:'__edit_mode_set_keys', edits: {[key]: b.dataset.val}}, '*');
+    });
+  });
+
+  applyState();
+
+  // ============ EDIT MODE HOST PROTOCOL ============
+  window.addEventListener("message", (e) => {
+    if (!e.data) return;
+    if (e.data.type === "__activate_edit_mode") {
+      document.getElementById("tweaksPanel").classList.add("on");
+    } else if (e.data.type === "__deactivate_edit_mode") {
+      document.getElementById("tweaksPanel").classList.remove("on");
+    }
+  });
+  window.parent.postMessage({type:'__edit_mode_available'}, '*');
+
+  // ============ FORM ============
+  function sendForm(e) {
+    e.preventDefault();
+    const f = e.target;
+    const [nome, wa] = f.querySelectorAll("input");
+    const [cat, prazo] = f.querySelectorAll("select");
+    const msg = f.querySelector("textarea").value;
+    const text = `Olá, RCenter! Sou ${nome.value} (${wa.value}).%0A` +
+      `Categoria: ${cat.value}%0APrazo: ${prazo.value}%0A%0A${encodeURIComponent(msg)}`;
+    window.open(`https://wa.me/5585989465819?text=${text}`, "_blank");
+  }
+</script>
+
+</body>
+</html>
